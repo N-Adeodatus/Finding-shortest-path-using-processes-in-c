@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/types.h>  
+#include <unistd.h>    
 
 int main(void) {
     struct node {
@@ -49,6 +51,8 @@ int main(void) {
     // result variable which will hold the array of past positions' names
     char *result;
 
+    // if a process exits with a 0 status then it means that the destination has been reached and we can stop other processes from searching and print the past positions array
+    
     while (1) {
         // check if we have reached the destination
         if (current_position->name == destination_position->name) {
@@ -61,7 +65,7 @@ int main(void) {
             break;
         }
 
-        
+
 
         // iterate through the neighbors of the current position and create a process on each iteration
         for (int i = 0; i < 10; i++) {
@@ -73,6 +77,7 @@ int main(void) {
             past_positions[i + 1] = current_position->name;
             // check if we have reached the destination
             if (current_position->name == destination_position->name) {
+                
                 printf("Reached destination: %c\n", current_position->name);
                 // print the past positions array
                 printf("Past positions: ");
@@ -80,7 +85,8 @@ int main(void) {
                     printf("%c ", past_positions[j]);
                 }
                 printf("\n");
-                break;
+                // exit the process
+                exit(0);
             }
         }
     }
